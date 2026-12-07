@@ -1,0 +1,539 @@
+```html
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8e9ee">
+  <meta name="description" content="MISFIT — Les snacks qui sortent du rang.">
+  <title>MISFIT — Hors calibre. Pas hors jeu.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Règles CSS du menu, des onglets et du mini-quiz -->
+  <style>
+    /* Vidéo : remplit l’espace visible sous l’en-tête */
+    .hero-video-top {
+      width: 100%;
+      height: calc(100vh - 74px);
+      overflow: hidden;
+    }
+
+    .hero-video-top .brand-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+    }
+
+    /* Le menu mobile s’ouvre avec la case à cocher */
+    .menu-toggle {
+      position: absolute;
+      left: -10000px;
+    }
+
+    .menu-close-icon {
+      display: none;
+    }
+
+    .menu-toggle:checked + .menu-button .menu-open-icon {
+      display: none;
+    }
+
+    .menu-toggle:checked + .menu-button .menu-close-icon {
+      display: inline;
+    }
+
+    /* Les onglets des snacks utilisent des boutons radio */
+    .snack-choice {
+      position: absolute;
+      left: -10000px;
+    }
+
+    #snack-betterave:checked ~ .tabs .tab-betterave,
+    #snack-carotte:checked ~ .tabs .tab-carotte,
+    #snack-patate:checked ~ .tabs .tab-patate {
+      color: #171717;
+      border-color: #171717;
+    }
+
+    .product {
+      display: none;
+    }
+
+    #snack-betterave:checked ~ .product-list .product-betterave,
+    #snack-carotte:checked ~ .product-list .product-carotte,
+    #snack-patate:checked ~ .product-list .product-patate {
+      display: grid;
+    }
+
+    /* Fond et légumes du quiz */
+    #quiz {
+      background: #f9d3e5 !important;
+    }
+
+    #quiz .quiz-vegetables {
+      z-index: 0 !important;
+    }
+
+    #quiz .quiz-heading,
+    #quiz .quiz-card {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Les réponses radio restent cachées, leurs libellés sont cliquables */
+    .mood-choice {
+      position: absolute;
+      left: -10000px;
+    }
+
+    .mood-screen,
+    .mood-result {
+      display: none;
+    }
+
+    .mood-screen {
+      display: block;
+    }
+
+    #mood-peps:checked ~ .mood-screen,
+    #mood-original:checked ~ .mood-screen,
+    #mood-douceur:checked ~ .mood-screen {
+      display: none;
+    }
+
+    #mood-peps:checked ~ .mood-result-peps,
+    #mood-original:checked ~ .mood-result-original,
+    #mood-douceur:checked ~ .mood-result-douceur {
+      display: block;
+    }
+
+    .mood-answer {
+      display: block;
+      cursor: pointer;
+    }
+
+    #mood-peps:focus-visible ~ .mood-screen label[for="mood-peps"],
+    #mood-original:focus-visible ~ .mood-screen label[for="mood-original"],
+    #mood-douceur:focus-visible ~ .mood-screen label[for="mood-douceur"] {
+      outline: 2px solid #e83e91;
+    }
+
+    .mood-result .quiz-result {
+      display: block;
+    }
+
+    .mood-result .pill-button {
+      margin-bottom: 12px;
+    }
+
+    .mood-restart {
+      display: inline-block;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 30px;
+      background: #171717;
+      color: #fff;
+      font-family: "DM Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Positions des légumes sur petit écran */
+    @media (max-width: 700px) {
+      .hero-video-top {
+        height: calc(100vh - 68px);
+      }
+
+      #quiz .veg-tomato {
+        top: 2%;
+        left: 25%;
+        width: 65px;
+      }
+
+      #quiz .veg-eggplant {
+        top: 34%;
+        right: 0;
+        width: 75px;
+      }
+
+      #quiz .veg-carrot {
+        right: 2%;
+        bottom: 1%;
+        width: 60px;
+      }
+
+      #quiz .veg-lemon {
+        bottom: 1%;
+        left: 2%;
+        width: 65px;
+      }
+
+      #quiz .veg-potato {
+        top: 36%;
+        left: 0;
+        width: 65px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Quadrillage décoratif de fond -->
+  <div class="fixed-grid" aria-hidden="true"></div>
+
+  <!-- En-tête et menu de navigation -->
+  <header class="header">
+    <a class="logo" href="#accueil" aria-label="MISFIT, accueil">
+      <img class="header-logo-image" src="assets/misfit-logo.png" alt="Logo MISFIT — Chips de légumes">
+    </a>
+
+    <input
+      class="menu-toggle"
+      id="menu-toggle"
+      type="checkbox"
+      aria-label="Afficher ou masquer le menu"
+    >
+
+    <label class="menu-button" for="menu-toggle">
+      <span class="menu-open-icon">☰</span>
+      <span class="menu-close-icon">×</span>
+    </label>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#snacks">Nos snacks</a>
+      <a href="#histoire">Notre histoire</a>
+      <a href="#impact">Notre impact</a>
+    </nav>
+  </header>
+
+  <main id="accueil">
+    <!-- Vidéo d’ouverture -->
+    <section class="hero-video-top" aria-label="Vidéo MISFIT">
+      <video class="brand-video" autoplay muted loop playsinline preload="auto">
+        <source src="assets/misfit-loop.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <!-- Présentation de MISFIT -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">LES SNACKS QUI SORTENT DU RANG</p>
+        <h1>Hors calibre.<br><em>Pas hors jeu.</em></h1>
+        <p>
+          On transforme les légumes mis de côté en snacks vraiment bons.
+          Pour la planète, pour les producteurs, et surtout pour toi.
+        </p>
+        <a class="pill-button" href="#snacks">
+          Découvrir nos snacks <span>→</span>
+        </a>
+        <a class="under-link" href="#histoire">Comment ça marche ?</a>
+      </div>
+    </section>
+
+    <!-- Les trois sachets animés -->
+    <section class="three-packs" aria-label="Les trois emballages MISFIT">
+      <div class="packs" role="img" aria-label="Les trois sachets MISFIT rose, orange et mauve">
+        <img class="pack pack-pink" src="assets/pack-layer-pink.webp" alt="">
+        <img class="pack pack-orange" src="assets/pack-layer-orange.webp" alt="">
+        <img class="pack pack-purple" src="assets/pack-layer-purple.webp" alt="">
+      </div>
+    </section>
+
+    <!-- Phrase manifeste -->
+    <section class="statement">
+      <p class="eyebrow">Pas assez ronds. Trop petits. Un peu tordus.</p>
+      <h2>
+        Les légumes n’ont pas besoin<br>
+        d’être beaux pour être<br>
+        <em>délicieux.</em>
+      </h2>
+    </section>
+
+    <!-- Produits avec onglets radio -->
+    <section class="products section" id="snacks" aria-label="Nos snacks">
+      <input
+        class="snack-choice"
+        id="snack-betterave"
+        type="radio"
+        name="snack"
+        checked
+      >
+      <input
+        class="snack-choice"
+        id="snack-carotte"
+        type="radio"
+        name="snack"
+      >
+      <input
+        class="snack-choice"
+        id="snack-patate"
+        type="radio"
+        name="snack"
+      >
+
+      <div class="tabs" aria-label="Choisir un produit">
+        <label class="tab tab-betterave" for="snack-betterave">
+          <i class="pink"></i> Betterave
+        </label>
+        <label class="tab tab-carotte" for="snack-carotte">
+          <i class="orange"></i> Carotte
+        </label>
+        <label class="tab tab-patate" for="snack-patate">
+          <i class="purple"></i> Patate douce
+        </label>
+      </div>
+
+      <div class="product-list">
+        <article class="product product-betterave">
+          <div class="packshot">
+            <img src="assets/pack-pink.webp" alt="Sachet rose MISFIT Betterave et sel fumé">
+          </div>
+          <div class="product-description">
+            <p class="eyebrow">CHIPS DE LÉGUMES · 90 G</p>
+            <h3>Betterave &amp; sel<br>fumé</h3>
+            <p>
+              Cuites doucement pour garder le croquant. Des légumes français
+              hors calibre, une pincée d’assaisonnement et c’est tout.
+            </p>
+            <strong class="price">2,90 €</strong>
+            <ul>
+              <li>Ingrédients simples</li>
+              <li>Fabriqué en France</li>
+              <li>Sans arôme artificiel</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="product product-carotte">
+          <div class="packshot">
+            <img src="assets/pack-orange.webp" alt="Sachet cyan MISFIT Carotte et paprika">
+          </div>
+          <div class="product-description">
+            <p class="eyebrow">CHIPS DE LÉGUMES · 90 G</p>
+            <h3>Carotte &amp;<br>paprika</h3>
+            <p>
+              Cuites doucement pour garder le croquant. Des légumes français
+              hors calibre, une pincée d’assaisonnement et c’est tout.
+            </p>
+            <strong class="price">2,90 €</strong>
+            <ul>
+              <li>Ingrédients simples</li>
+              <li>Fabriqué en France</li>
+              <li>Sans arôme artificiel</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="product product-patate">
+          <div class="packshot">
+            <img src="assets/pack-purple.webp" alt="Sachet bleu violet MISFIT Patate douce et thym">
+          </div>
+          <div class="product-description">
+            <p class="eyebrow">CHIPS DE LÉGUMES · 90 G</p>
+            <h3>Patate douce &amp;<br>thym</h3>
+            <p>
+              Cuites doucement pour garder le croquant. Des légumes français
+              hors calibre, une pincée d’assaisonnement et c’est tout.
+            </p>
+            <strong class="price">2,90 €</strong>
+            <ul>
+              <li>Ingrédients simples</li>
+              <li>Fabriqué en France</li>
+              <li>Sans arôme artificiel</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Compteur anti-gaspillage -->
+    <section class="impact" id="impact">
+      <div class="impact-inner">
+        <p class="eyebrow">NOTRE COMPTEUR ANTI-GASPI</p>
+        <h2>184 762</h2>
+        <p>kilos de légumes sauvés<br>depuis le début.</p>
+        <div class="impact-side">
+          <p>
+            C’est l’équivalent du poids de <strong>31 éléphants.</strong><br>
+            Mais nettement plus pratique à grignoter.
+          </p>
+          <a href="#histoire" class="light-button">
+            Voir notre impact <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Étapes de l’histoire MISFIT -->
+    <section class="how section" id="histoire">
+      <div class="section-intro">
+        <p class="eyebrow">RIEN NE SE PERD, TOUT SE CROQUE</p>
+        <h2>Du champ au paquet.</h2>
+        <p>Une transformation simple, expliquée sans blabla.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <div class="step-illustration carrots"><i></i><i></i><i></i></div>
+          <h3>On récupère</h3>
+          <p>Directement chez des producteurs français, sans intermédiaire inutile.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">02</span>
+          <div class="step-illustration beet-illustration">●</div>
+          <h3>On vérifie</h3>
+          <p>Ils sont moches, peut-être. Mais toujours bons, frais et parfaitement mangeables.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">03</span>
+          <div class="step-illustration purple-illustration"><i></i><i></i><i></i></div>
+          <h3>On transforme</h3>
+          <p>Une cuisson douce, peu d’ingrédients et beaucoup de goût. Rien de compliqué.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-number">04</span>
+          <div class="step-illustration mini-bag">MISFIT</div>
+          <h3>Tu te régales</h3>
+          <p>À l’apéro, entre deux cours ou dans le métro. Aucune règle, à part partager.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mini-quiz d’humeur sans JavaScript -->
+    <section class="misfit-quiz" id="quiz">
+      <div class="quiz-heading">
+        <p class="eyebrow">UN LÉGUME, UNE PERSONNALITÉ</p>
+        <h2>Quel est votre<br><em>MISFIT du moment ?</em></h2>
+      </div>
+
+      <!-- Légumes décoratifs autour du quiz -->
+      <div class="quiz-vegetables" aria-hidden="true">
+        <img class="veg-float veg-tomato" src="assets/vegetables/tomato.png" alt="">
+        <img class="veg-float veg-eggplant" src="assets/vegetables/eggplant.png" alt="">
+        <img class="veg-float veg-carrot" src="assets/vegetables/carrot.png" alt="">
+        <img class="veg-float veg-lemon" src="assets/vegetables/lemon.png" alt="">
+        <img class="veg-float veg-potato" src="assets/vegetables/potato.png" alt="">
+      </div>
+
+      <form class="quiz-card" aria-label="Choisir son humeur">
+        <!-- Choix de l’humeur -->
+        <input class="mood-choice" id="mood-peps" type="radio" name="humeur">
+        <input class="mood-choice" id="mood-original" type="radio" name="humeur">
+        <input class="mood-choice" id="mood-douceur" type="radio" name="humeur">
+
+        <!-- Écran de départ -->
+        <div class="mood-screen">
+          <div class="quiz-progress">
+            <span>VOTRE HUMEUR</span>
+            <div class="quiz-progress-track"><span style="width: 33.333%;"></span></div>
+          </div>
+
+          <h3>Quelle est votre humeur du moment ?</h3>
+
+          <div class="quiz-answers">
+            <label class="quiz-answer mood-answer" for="mood-peps">
+              Besoin de peps et d'énergie
+            </label>
+            <label class="quiz-answer mood-answer" for="mood-original">
+              Envie d'originalité et de caractère
+            </label>
+            <label class="quiz-answer mood-answer" for="mood-douceur">
+              Envie de douceur et de réconfort
+            </label>
+          </div>
+        </div>
+
+        <!-- Résultat : carotte et paprika -->
+        <div class="mood-result mood-result-peps">
+          <div class="quiz-result">
+            <img src="assets/pack-orange.webp" alt="Sachet MISFIT Carotte et paprika">
+            <h3>Carotte &amp; paprika</h3>
+            <p>Un peu de peps, du croquant et une belle dose d’énergie pour votre journée.</p>
+            <a class="pill-button" href="#snacks">
+              Voir les snacks en détail <span>→</span>
+            </a>
+            <button class="mood-restart" type="reset">Revenir au choix de l’humeur</button>
+          </div>
+        </div>
+
+        <!-- Résultat : betterave et sel fumé -->
+        <div class="mood-result mood-result-original">
+          <div class="quiz-result">
+            <img src="assets/pack-pink.webp" alt="Sachet MISFIT Betterave et sel fumé">
+            <h3>Betterave &amp; sel fumé</h3>
+            <p>Du caractère, une touche originale et un snack qui ne passe pas inaperçu.</p>
+            <a class="pill-button" href="#snacks">
+              Voir les snacks en détail <span>→</span>
+            </a>
+            <button class="mood-restart" type="reset">Revenir au choix de l’humeur</button>
+          </div>
+        </div>
+
+        <!-- Résultat : patate douce et thym -->
+        <div class="mood-result mood-result-douceur">
+          <div class="quiz-result">
+            <img src="assets/pack-purple.webp" alt="Sachet MISFIT Patate douce et thym">
+            <h3>Patate douce &amp; thym</h3>
+            <p>Un moment tout doux et réconfortant, avec juste ce qu’il faut de croquant.</p>
+            <a class="pill-button" href="#snacks">
+              Voir les snacks en détail <span>→</span>
+            </a>
+            <button class="mood-restart" type="reset">Revenir au choix de l’humeur</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Galerie Instagram -->
+    <section class="insta" id="instagram">
+      <h2>On est aussi sur Instagram&nbsp;!</h2>
+      <div class="insta-grid">
+        <img src="assets/insta-1.jpg" alt="Publication Instagram MISFIT : Carotte et Paprika, c'est dispo">
+        <img src="assets/insta-2.jpg" alt="Publication Instagram MISFIT : Trouvez les paquets MISFIT en magasin">
+        <img src="assets/insta-3.jpg" alt="Publication Instagram MISFIT : Patate douce et Thym disponible en magasins">
+      </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer>
+      <div class="footer-brand">
+        <a class="logo logo-footer" href="#accueil">
+          <img class="footer-logo-image" src="assets/misfit-logo.png" alt=""logo MISFIT -chips de légumes">
+  
+        </a>
+        <p>Des snacks bons pour toi.<br>Et pour tout le reste.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <small>EXPLORER</small>
+          <a href="#snacks">Nos snacks</a>
+          <a href="#histoire">Notre histoire</a>
+          <a href="#impact">Notre impact</a>
+        </div>
+        <div>
+          <small>NOUS SUIVRE</small>
+          <a href="#contact">Instagram</a>
+          <a href="#contact">TikTok</a>
+          <a href="mailto:bonjour@misfit.fr">Nous écrire</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MISFIT</span>
+        <span>Fait avec des légumes imparfaits.</span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
+```
