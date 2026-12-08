@@ -24,7 +24,7 @@ body {
   left: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #fef3f8;
+  background-color: #fbf8f5;
   background-image:
     linear-gradient(rgba(0, 0, 0, .82) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 0, 0, .82) 1px, transparent 1px);
@@ -669,7 +669,7 @@ body {
   grid-template-columns: .9fr 1.1fr;
   align-items: center;
   gap: 5%;
-  background: #f9d3e5 !important;
+  background: rgba(251, 248, 245, .72) !important;
 }
 
 .quiz-heading {
