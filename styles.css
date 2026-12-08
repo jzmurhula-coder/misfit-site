@@ -1,4 +1,3 @@
-```css
 /* Réglages généraux */
 * {
   box-sizing: border-box;
@@ -368,7 +367,7 @@ body {
 }
 
 .tab .orange {
-  background: #00b9d6;
+  background: #ec6a11;
 }
 
 .tab .purple {
@@ -1308,4 +1307,16 @@ footer {
   filter: invert(1) contrast(1.5);
   mix-blend-mode: lighten;
 }
-```
+
+/* Vidéo d’accueil entièrement visible sur mobile */
+@media (max-width: 768px) {
+  #accueil .hero-video-top {
+    height: auto !important;
+  }
+
+  #accueil .hero-video-top .brand-video {
+    width: 100%;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}
